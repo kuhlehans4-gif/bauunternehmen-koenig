@@ -6,14 +6,17 @@ import { contactDetails } from '../data/contactDetails'
 import SEO from '../components/SEO'
 import MapSafe from '../components/MapSafe'
 
+// Web3Forms Access Key (öffentlich, darf im Frontend stehen)
+const WEB3FORMS_ACCESS_KEY = '76c6adcc-e504-4b37-b25a-fcc1426d9804'
 
-const gewerke = ['Maurer- & Betonbau', 'Sanierung & Instandsetzung', 'Innenausbau & Trockenbau', 'Fassaden- & Putzarbeiten', 'Sonstiges']
+const gewerke =['Maurer- & Betonbau', 'Sanierung & Instandsetzung', 'Innenausbau & Trockenbau', 'Fassaden- & Putzarbeiten', 'Sonstiges']
 
 export default function Kontakt() {
   const [formData, setFormData] = useState({
     name: '', email: '', phone: '', gewerk: '', ortsteil: '', zeitraum: '', nachricht: ''
   })
   const [status, setStatus] = useState('idle') // 'idle', 'submitting', 'success', 'error'
+  const [botcheck, setBotcheck] = useState(false) // Honeypot gegen Spam
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -24,27 +27,30 @@ export default function Kontakt() {
     setStatus('submitting')
     
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactDetails.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Neue Projektanfrage über Website: ${formData.name}`,
+          from_name: 'Website Bauunternehmen König',
+          replyto: formData.email,
+          botcheck: botcheck,
           Name: formData.name,
           Email: formData.email,
           Telefon: formData.phone || 'Nicht angegeben',
           Gewerk: formData.gewerk,
           Ortsteil: formData.ortsteil || 'Nicht angegeben',
           Zeitraum: formData.zeitraum || 'Nicht angegeben',
-          Nachricht: formData.nachricht,
-          _replyto: formData.email,
-          _subject: `Neue Projektanfrage über Website: ${formData.name}`,
-          _template: 'box'
+          Nachricht: formData.nachricht
         })
       })
+      const result = await response.json().catch(() => ({}))
 
-      if (response.ok) {
+      if (response.ok && result.success) {
         setStatus('success')
         setFormData({ name: '', email: '', phone: '', gewerk: '', ortsteil: '', zeitraum: '', nachricht: '' })
         setTimeout(() => setStatus('idle'), 5000)
@@ -113,6 +119,16 @@ export default function Kontakt() {
                   Beschreiben Sie uns Ihr Vorhaben. Wir melden uns umgehend bei Ihnen zurück.
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1.5">Name *</label>

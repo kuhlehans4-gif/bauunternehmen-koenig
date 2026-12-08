@@ -200,8 +200,8 @@ export function Datenschutz() {
               Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit der Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. In allen übrigen Fällen beruht die Verarbeitung auf unserem berechtigten Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO) oder auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) falls diese abgefragt wurde.
             </p>
             <p>
-              <strong>FormSubmit.co</strong><br />
-              Für den Versand der Formulardaten nutzen wir den Dienst FormSubmit.co (Anbieter: FormSubmit, USA). Ihre Daten werden dabei sicher verschlüsselt an diesen Dienst übertragen, der die E-Mail an uns zustellt. FormSubmit speichert Ihre Daten nicht dauerhaft über den Versandzeitpunkt hinaus.
+              <strong>Web3Forms</strong><br />
+              Für den Versand der Formulardaten nutzen wir den Dienst Web3Forms (Anbieter: Web3Forms / Surjith S M, Indien; Server-Infrastruktur u. a. in der EU und den USA). Ihre Daten werden dabei verschlüsselt an diesen Dienst übertragen, der die Anfrage als E-Mail an uns weiterleitet. Web3Forms speichert die Formularinhalte nicht dauerhaft über den Versandzeitpunkt hinaus. Weitere Informationen finden Sie in der Datenschutzerklärung von Web3Forms: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">https://web3forms.com/privacy</a>.
             </p>
 
             <h3>Google Fonts (Lokales Hosting)</h3>
