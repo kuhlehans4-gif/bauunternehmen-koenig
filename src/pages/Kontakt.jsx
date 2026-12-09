@@ -7,7 +7,7 @@ import SEO from '../components/SEO'
 import MapSafe from '../components/MapSafe'
 
 // Web3Forms Access Key (öffentlich, darf im Frontend stehen)
-const WEB3FORMS_ACCESS_KEY = '76c6adcc-e504-4b37-b25a-fcc1426d9804'
+const WEB3FORMS_ACCESS_KEY = '83fe601c-a9e2-4c10-8247-6d516254cac8'
 
 const gewerke =['Maurer- & Betonbau', 'Sanierung & Instandsetzung', 'Innenausbau & Trockenbau', 'Fassaden- & Putzarbeiten', 'Sonstiges']
 
